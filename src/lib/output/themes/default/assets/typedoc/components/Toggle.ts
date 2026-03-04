@@ -65,7 +65,20 @@ export class Toggle extends Component {
                         href = href.substring(0, href.indexOf("#"));
                     }
                     if (link.href.substring(0, href.length) == href) {
-                        setTimeout(() => this.setActive(false), 250);
+                        setTimeout(() => {
+                            this.setActive(false);
+                            // On mobile browsers (especially iOS Safari/Chrome),
+                            // the page does not scroll to the anchor target after
+                            // the sidebar overlay is dismissed. Explicitly scroll
+                            // to the element referenced by the hash fragment.
+                            const hash = link.hash;
+                            if (hash) {
+                                const target = document.getElementById(hash.substring(1));
+                                if (target) {
+                                    target.scrollIntoView();
+                                }
+                            }
+                        }, 250);
                     }
                 }
             }
